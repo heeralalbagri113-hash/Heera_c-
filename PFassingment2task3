@@ -1,0 +1,118 @@
+
+#include <iostream>
+#include <iomanip>
+#include <array>
+using namespace std;
+
+int calculate_min_change(array<int, 100> notes, int size, int total_cost,  int  cash_paid)
+{
+    int balance_due = cash_paid - total_cost;
+
+    // Check payment
+    if (balance_due < 0)
+    {
+        cout << "Exception: Insufficient cash!" << endl;
+        return -1;
+    }
+
+    if (balance_due == 0)
+    {
+        cout << "No change required!" << endl;
+        return 0;
+    }
+
+    // Validate denominations
+    for (int i = 0; i < size; i++)
+    {
+        if (notes[i] <= 0)
+        {
+            cout << "Invalid denomination!" << endl;
+            return -1;
+        }
+    }
+
+    // Sort denominations in descending order
+    for (int i = 0; i < size; i++)
+    {
+        for (int j = i + 1; j < size; j++)
+        {
+            if (notes[i] < notes[j])
+            {
+                int temp = notes[i];
+                notes[i] = notes[j];
+                notes[j] = temp;
+            }
+        }
+    }
+
+    int remaining = balance_due;
+    int total_notes = 0;
+
+    cout << "\nBalance due = " << balance_due << endl;
+    cout << "\nChange denominations:\n";
+
+    // Calculate change
+    for (int i = 0; i < size; i++)
+    {
+        int count = remaining / notes[i];
+
+        if (count > 0)
+        {
+            cout << notes[i] << " x " << count << endl;
+
+            total_notes += count;
+            remaining %= notes[i];
+        }
+    }
+
+    // Check whether change is possible
+    if (remaining != 0)
+    {
+        cout << "Exception: Change cannot be formed!" << endl;
+        return -1;
+    }
+
+    return total_notes;
+}
+
+int main()
+{
+    array<int, 100> notes{};
+
+    int size;
+
+    cout << "Enter number of denominations: ";
+    cin >> size;
+
+    if (size < 1 || size > 100)
+    {
+        cout << "Invalid size!";
+        return 0;
+    }
+
+    for (int i = 0; i < size; i++)
+    {
+        cout << "Enter denomination " << i + 1 << ": ";
+        cin >> notes[i];
+    }
+
+    int total_cost, cash_paid;
+
+    cout << "Enter total cost: ";
+    cin >> total_cost;
+
+    cout << "Enter cash paid: ";
+    cin >> cash_paid;
+
+    int result = calculate_min_change(
+        notes, size, total_cost, cash_paid
+    );
+
+    if (result != -1)
+    {
+        cout << "\nMinimum number of notes = "
+             << result << endl;
+    }
+
+    return 0;
+}
