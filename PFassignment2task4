@@ -1,0 +1,62 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+int find_first_dna_match(string dna_sequence, string pattern);
+int main()
+{
+    string dna_sequence;
+    cout<<"GATTACA,AAATAAA,ATCGATCG,CGCGCGC,GTACAG,TATA,A,AGCT\t"<<endl;
+
+    cout << "Enter DNA sequence from above sequence : ";
+    cin >> dna_sequence;
+
+    string pattern;
+    cout << "Enter pattern: ";
+    cin >> pattern;
+
+    try
+    {
+        int result = find_first_dna_match(dna_sequence, pattern);
+
+        cout << "Pattern found at index: " << result;
+    }
+    catch (const char* error)
+    {
+        cout << "Error: " << error;
+    }
+
+    return 0;
+}
+int find_first_dna_match(string dna_sequence, string pattern)
+{
+    if (pattern.empty())
+    {
+        throw "Pattern cannot be empty!";
+    }
+
+    if (pattern.length() > dna_sequence.length())
+    {
+        throw "Pattern is longer than DNA sequence!";
+    }
+
+    for (int i = 0; i <= dna_sequence.length() - pattern.length(); i++)
+    {
+        int j;
+
+        for (j = 0; j < pattern.length(); j++)
+        {
+            if (dna_sequence[i + j] != pattern[j])
+            {
+                break;
+            }
+        }
+
+        if (j == pattern.length())
+        {
+            return i;
+        }
+    }
+
+    throw "Pattern not found!";
+}
