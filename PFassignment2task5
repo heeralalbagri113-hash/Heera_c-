@@ -1,0 +1,49 @@
+#include <iostream>
+#include <array>
+using namespace std;
+
+int max_contiguous_gain(array<int, 10> arr, int size)
+{
+    int sum = 0;
+    int max_sum = 0;
+
+    for (int j = 0; j < size; j++)
+    {
+        sum += arr[j];
+
+        if (sum < 0)
+        {
+            sum = 0;
+        }
+
+        if (sum > max_sum)
+        {
+            max_sum = sum;
+        }
+    }
+
+    return max_sum;
+}
+
+int main()
+{
+    array<int, 10> number{};
+
+    int size;
+
+    cout << "Enter size of numbers: ";
+    cin >> size;
+    
+    for (int i = 0; i < size; i++)
+    {
+        cout << "Enter number " << i + 1 << " = ";
+        cin >> number[i];
+    }
+
+    int result = max_contiguous_gain(number, size);
+
+    cout << "The yeild of contiguous sub array is = "
+         << result;
+
+    return 0;
+}
